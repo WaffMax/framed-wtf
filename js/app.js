@@ -178,22 +178,28 @@
       if (!jsRes.ok) return;
       const jsText = await jsRes.text();
 
-      const modStart = jsText.indexOf("6834:function");
+      const startMarker = '[{title:"The Shawshank Redemption",id:1}';
+      const modStart = jsText.indexOf(startMarker);
       if (modStart === -1) return;
-      const slice = jsText.substring(modStart);
-      const re = /\{title:"((?:[^"\\]|\\.)*)",id:(\d+)\}/g;
+      const modEnd = jsText.indexOf("]}", modStart);
+      const slice = modEnd > modStart ? jsText.substring(modStart, modEnd + 1) : jsText.substring(modStart);
+      const re = /\{title:"((?:[^"\\]|\\.)*)",id:(\d+)(?:,occurrence:\d+)?\}/g;
       const parsed = [];
       let match;
       let dayNum = 1;
       while ((match = re.exec(slice)) !== null) {
+        const cleanTitle = match[1]
+          .replace(/\\x([0-9A-Fa-f]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+          .replace(/\\"/g, '"');
         parsed.push({
           day: dayNum++,
           id: parseInt(match[2], 10),
-          title: match[1].replace(/\\"/g, '"')
+          title: cleanTitle
         });
       }
       if (parsed.length > ARCHIVE.length) {
-        const extra = parsed.filter((x) => x.day > 1710);
+        const baseLen = Array.isArray(window.FRAMED_CLASSIC_ARCHIVE) ? window.FRAMED_CLASSIC_ARCHIVE.length : 1710;
+        const extra = parsed.filter((x) => x.day > baseLen);
         try {
           localStorage.setItem(DYNAMIC_ARCHIVE_KEY, JSON.stringify(extra));
         } catch (_) {}
@@ -1414,8 +1420,26 @@
     const maxArchEl = document.getElementById("mode-max-archive");
     if (maxArchEl) maxArchEl.textContent = String(MAX_DAY);
 
-    // Im Hintergrund prüfen, ob framed.wtf neue Filme veröffentlicht hat
+    // Zoom der App-Oberfläche (Pinch/Gesture) außerhalb der geöffneten Bild-Lightbox blockieren
+    document.addEventListener("gesturestart", (e) => {
+      if (!e.target.closest("#lightbox-modal")) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("gesturechange", (e) => {
+      if (!e.target.closest("#lightbox-modal")) e.preventDefault();
+    }, { passive: false });
+
+    // Im Hintergrund beim Start, bei Rückkehr in die App & im 30-Min-Intervall auf neue Filme prüfen
     syncArchiveInBackground();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        MAX_DAY = getActiveMaxDay();
+        syncArchiveInBackground();
+      }
+    });
+    setInterval(() => {
+      MAX_DAY = getActiveMaxDay();
+      syncArchiveInBackground();
+    }, 30 * 60 * 1000);
 
     // 1. Intro-Skip durch Klick aufs Display
     const introScreen = document.getElementById("intro-screen");

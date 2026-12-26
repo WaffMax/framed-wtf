@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#09090d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/rbtv-apple-icon.png" />
   <link rel="manifest" href="manifest.json" />
 
-  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body>
 
@@ -265,12 +265,12 @@
                 <div class="slider-control-card">
                   <div class="slider-top-row">
                     <span class="slider-title">⭐ IMDb-Bewertung</span>
+                    <div id="display-imdb-guess" class="slider-value-badge">7,5</div>
                   </div>
                   <div class="slider-interactive-row">
                     <button id="btn-imdb-minus" class="fine-tune-btn" type="button">- 0,1</button>
                     <input id="slider-imdb" type="range" min="1.0" max="10.0" step="0.1" value="7.5" class="kino-slider" />
                     <button id="btn-imdb-plus" class="fine-tune-btn" type="button">+ 0,1</button>
-                    <div id="display-imdb-guess" class="slider-value-badge">7,5</div>
                   </div>
                 </div>
 
@@ -278,12 +278,12 @@
                 <div class="slider-control-card">
                   <div class="slider-top-row">
                     <span class="slider-title">📅 Erscheinungsjahr</span>
+                    <div id="display-year-guess" class="slider-value-badge">2000</div>
                   </div>
                   <div class="slider-interactive-row">
                     <button id="btn-year-minus" class="fine-tune-btn" type="button">- 1</button>
                     <input id="slider-year" type="range" min="1925" max="2026" step="1" value="2000" class="kino-slider" />
                     <button id="btn-year-plus" class="fine-tune-btn" type="button">+ 1</button>
-                    <div id="display-year-guess" class="slider-value-badge">2000</div>
                   </div>
                 </div>
 
@@ -446,8 +446,8 @@
   <div id="toast-msg" class="toast-msg hidden" role="status" aria-live="polite"></div>
 
   <!-- Skripte -->
-  <script src="js/german-titles.js?v=10"></script>
-  <script src="js/framed-data.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/german-titles.js?v=11"></script>
+  <script src="js/framed-data.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>
