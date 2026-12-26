@@ -1420,7 +1420,12 @@
     const maxArchEl = document.getElementById("mode-max-archive");
     if (maxArchEl) maxArchEl.textContent = String(MAX_DAY);
 
-    // Zoom der App-Oberfläche (Pinch/Gesture) außerhalb der geöffneten Bild-Lightbox blockieren
+    // Zoom der App-Oberfläche (Pinch/Gesture/2-Finger) außerhalb der geöffneten Bild-Lightbox blockieren
+    document.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches.length > 1 && !e.target.closest("#lightbox-modal")) {
+        e.preventDefault();
+      }
+    }, { passive: false });
     document.addEventListener("gesturestart", (e) => {
       if (!e.target.closest("#lightbox-modal")) e.preventDefault();
     }, { passive: false });

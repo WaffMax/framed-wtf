@@ -1,5 +1,5 @@
 // Service Worker für PWA-Installation auf Android-Smartphones & Tablets
-const CACHE_NAME = "kino-plus-framed-v11";
+const CACHE_NAME = "kino-plus-framed-v12";
 const ASSETS = [
   "./",
   "./index.html",
