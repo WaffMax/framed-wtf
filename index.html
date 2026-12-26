@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kino+ Framed" />
+  <title>Kino+ Games – Framed.wtf</title>
+
+  <!-- App-Symbole für Android & Tablet Startbildschirm (Rote Rocket-Beans-Bohne mit 2 Augen) -->
+  <link rel="icon" type="image/svg+xml" href="assets/rbtv-icon.svg" />
+  <link rel="apple-touch-icon" href="assets/rbtv-apple-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="stylesheet" href="css/styles.css?v=9" />
+</head>
+<body>
+
+  <!-- Konfetti-Canvas für richtige Lösungen -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       1. INTRO SCREEN: Schwarz -> Rocket Beans Logo -> Kino+ Logo
+       ===================================================================== -->
+  <section id="intro-screen" class="screen active" role="button" tabindex="0" aria-label="Intro überspringen">
+    <div class="intro-stage">
+      <!-- Phase 1: Nur offizielles Rocket Beans Logo -->
+      <div id="intro-phase-rbtv" class="intro-logo-wrap visible">
+        <div class="rbtv-intro-composite">
+          <img src="assets/Rocketbeans-logo.png" alt="Rocket Beans" class="intro-rbtv-emblem" />
+        </div>
+      </div>
+
+      <!-- Phase 2: Nur Kino+ Logo -->
+      <div id="intro-phase-kino" class="intro-logo-wrap">
+        <div class="kino-spotlight-ring"></div>
+        <img src="assets/Kinoplus.png" alt="Kino+ Logo" class="intro-kino-logo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. STARTBILDSCHIRM (CLEAN FRAMED.WTF START -> DIREKT IN CLASSIC)
+       ===================================================================== -->
+  <section id="home-screen" class="screen">
+    <div class="kino-bg-decor" aria-hidden="true">
+      <div class="kino-beam beam-left"></div>
+      <div class="kino-beam beam-right"></div>
+      <div class="kino-hal-eye"></div>
+      <div class="film-strip-border left"></div>
+      <div class="film-strip-border right"></div>
+    </div>
+
+    <div class="framed-clean-start">
+      <h1 class="framed-clean-title">FRAMED<span class="framed-clean-dot">.</span>WTF</h1>
+      <div class="framed-start-actions">
+        <button id="btn-start-classic" class="framed-clean-start-btn" type="button">
+          START
+        </button>
+        <button id="btn-reset-all" class="framed-reset-all-btn" type="button">
+          Alles zurücksetzen
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. FRAMED.WTF MODUS-AUSWAHL: Classic, One Frame, Titleshot, Poster
+       ===================================================================== -->
+  <section id="mode-screen" class="screen">
+    <div class="kino-bg-decor" aria-hidden="true">
+      <div class="kino-beam beam-left"></div>
+      <div class="kino-hal-eye"></div>
+    </div>
+
+    <div class="subscreen-container">
+      <header class="subscreen-header">
+        <button id="btn-back-to-home" class="nav-back-btn" type="button">
+          <span>◀</span> <span>Startmenü</span>
+        </button>
+        <div class="subscreen-title-group">
+          <img src="assets/Rocketbeans-logo.png" alt="RBTV" class="header-bean-icon" />
+          <h1>FRAMED.WTF</h1>
+        </div>
+        <div class="header-score-chip">
+          🏆 <span id="mode-total-score">0</span> Pkt.
+        </div>
+      </header>
+
+      <p class="mode-subtitle">Wähle den gewünschten Spielmodus:</p>
+
+      <div class="modes-grid">
+        <!-- 1. CLASSIC (Aktiv & Voll umgesetzt) -->
+        <button id="btn-mode-classic" class="mode-card mode-active" type="button">
+          <div class="mode-icon-box">🎞️</div>
+          <div class="mode-info">
+            <div class="mode-title-row">
+              <h3>Classic</h3>
+              <span class="badge badge-red">AKTIV</span>
+            </div>
+            <p>6 Szenenbilder pro Film • Bis zu 1.000 Punkte + 1.000 Bonuspunkte (IMDb &amp; Jahr)</p>
+            <span class="mode-meta">Archiv #1 bis #<span id="mode-max-archive">1710</span> verfügbar</span>
+          </div>
+          <div class="mode-arrow">▶</div>
+        </button>
+
+        <!-- 2. ONE FRAME (Vorbereiteter Button ohne Funktion) -->
+        <button class="mode-card mode-upcoming" type="button" data-mode-name="One Frame">
+          <div class="mode-icon-box">🖼️</div>
+          <div class="mode-info">
+            <div class="mode-title-row">
+              <h3>One Frame</h3>
+              <span class="badge badge-muted">FOLGT</span>
+            </div>
+            <p>Nur ein einziges Szenenbild – für echte Kino+-Experten.</p>
+          </div>
+          <div class="mode-arrow">🔒</div>
+        </button>
+
+        <!-- 3. TITLESHOT (Vorbereiteter Button ohne Funktion) -->
+        <button class="mode-card mode-upcoming" type="button" data-mode-name="Titleshot">
+          <div class="mode-icon-box">🎬</div>
+          <div class="mode-info">
+            <div class="mode-title-row">
+              <h3>Titleshot</h3>
+              <span class="badge badge-muted">FOLGT</span>
+            </div>
+            <p>Erkenne den Film anhand seiner verpixelten Titel-Einblendung.</p>
+          </div>
+          <div class="mode-arrow">🔒</div>
+        </button>
+
+        <!-- 4. POSTER (Vorbereiteter Button ohne Funktion) -->
+        <button class="mode-card mode-upcoming" type="button" data-mode-name="Poster">
+          <div class="mode-icon-box">海报</div>
+          <div class="mode-info">
+            <div class="mode-title-row">
+              <h3>Poster</h3>
+              <span class="badge badge-muted">FOLGT</span>
+            </div>
+            <p>Errate den Film anhand seines schrittweise aufgedeckten Kinoplakats.</p>
+          </div>
+          <div class="mode-arrow">🔒</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. FRAMED CLASSIC SPIEL-SCREEN
+       ===================================================================== -->
+  <section id="classic-screen" class="screen">
+    <!-- Obere Leiste: Start-Zurück + kompakte Archiv-Navigation -->
+    <header class="classic-topbar">
+      <button id="btn-back-to-modes" class="topbar-back-btn" type="button" title="Zurück zum Startbildschirm">
+        ◀ Start
+      </button>
+
+      <div class="archive-nav-bar" role="navigation" aria-label="Archiv-Navigation">
+        <button id="btn-archive-prev" class="archive-step-btn" type="button" title="Vorheriges Archiv" aria-label="Vorheriges Archiv">
+          ◀
+        </button>
+
+        <button id="btn-archive-selector" class="archive-current-pill" type="button" title="Archiv-Nummer wählen">
+          <span class="archive-label">Archiv</span>
+          <strong id="current-archive-num">#1710</strong>
+          <span id="archive-done-check" class="archive-done-check hidden" title="Bereits gespielt">✓</span>
+        </button>
+
+        <button id="btn-archive-next" class="archive-step-btn" type="button" title="Nächstes Archiv" aria-label="Nächstes Archiv">
+          ▶
+        </button>
+      </div>
+    </header>
+
+    <!-- Haupt-Spielbereich -->
+    <main class="classic-main-content">
+
+      <!-- Szenenbild-Container (100% frei ohne Text-Overlays!) -->
+      <div class="frame-stage-wrapper">
+        <div id="frame-click-area" class="frame-image-container" role="button" tabindex="0" aria-label="Szenenbild im Vollbild öffnen zum Zoomen">
+          <div id="frame-loading-spinner" class="frame-spinner">Lade Szenenbild…</div>
+          <img id="classic-frame-img" src="" alt="Filmszene" class="classic-frame-img" draggable="false" />
+        </div>
+
+        <!-- Kompakte 1-Zeilen-Steuerung: [◀ Bild]  1 / 6  [Bild ▶] -->
+        <div class="frame-controls-bar">
+          <button id="btn-prev-frame" class="frame-nav-btn invisible-placeholder" type="button">
+            ◀ Bild
+          </button>
+
+          <div id="frame-step-indicator" class="frame-step-indicator" aria-live="polite">
+            1 / 6
+          </div>
+
+          <button id="btn-next-frame" class="frame-nav-btn primary-step-btn" type="button">
+            Bild ▶
+          </button>
+        </div>
+
+        <!-- Sekundäre Zeile während des Ratens: Vorheriges Ergebnis (bei Wiederholung) + Auflösen -->
+        <div id="active-round-subbar" class="active-round-subbar">
+          <span id="replay-prev-hint" class="replay-prev-hint hidden"></span>
+          <button id="btn-give-up" class="give-up-btn" type="button">
+            Auflösen
+          </button>
+        </div>
+      </div>
+
+      <!-- Unterer Interaktionsbereich: Suche & Versuche ODER Auflösung + Bonus-Runde -->
+      <div class="interaction-column">
+
+        <!-- A) AKTIVES RATEN: Cleanes Suchfeld mit Deutsch/Englisch/Original Autocomplete -->
+        <div id="guessing-panel" class="guessing-panel">
+          <div class="search-box-wrapper">
+            <div class="search-input-row">
+              <div class="autocomplete-container">
+                <input
+                  id="movie-search-input"
+                  type="text"
+                  class="movie-search-input"
+                  placeholder="Filmtitel (DE / EN / Original)…"
+                  autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                />
+                <button id="btn-clear-search" class="clear-search-btn hidden" type="button" aria-label="Eingabe löschen">✕</button>
+                <ul id="autocomplete-list" class="autocomplete-list hidden" role="listbox"></ul>
+              </div>
+              <button id="btn-submit-guess" class="submit-guess-btn" type="button">
+                Bestätigen
+              </button>
+            </div>
+          </div>
+
+          <!-- Bisherige Fehlversuche in dieser Runde -->
+          <div id="guesses-history" class="guesses-history"></div>
+        </div>
+
+        <!-- B) AUFLÖSUNG & BONUS-RUNDE -->
+        <div id="resolution-panel" class="resolution-panel hidden">
+          <div id="resolution-status-banner" class="resolution-banner"></div>
+
+          <div class="movie-reveal-card">
+            <div class="reveal-header-row">
+              <img id="reveal-poster-img" src="" alt="Filmposter" class="reveal-poster-img" />
+              <div class="reveal-title-block">
+                <span class="reveal-kicker">GESUCHTER FILM</span>
+                <h2 id="reveal-full-title" class="reveal-full-title">Original Title (Deutscher Titel)</h2>
+              </div>
+            </div>
+
+            <div class="reveal-details-column">
+
+              <!-- SCHRITT 1 DER AUFLÖSUNG: BONUS-SCHÄTZRUNDE (IMDb & Erscheinungsjahr) -->
+              <div id="bonus-guess-section" class="bonus-guess-section">
+                <div class="bonus-header">
+                  <h3>Bonus: IMDb &amp; Erscheinungsjahr</h3>
+                </div>
+
+                <!-- Regler 1: IMDb-Bewertung (0,1 Schritte) -->
+                <div class="slider-control-card">
+                  <div class="slider-top-row">
+                    <span class="slider-title">⭐ IMDb-Bewertung</span>
+                  </div>
+                  <div class="slider-interactive-row">
+                    <button id="btn-imdb-minus" class="fine-tune-btn" type="button">- 0,1</button>
+                    <input id="slider-imdb" type="range" min="1.0" max="10.0" step="0.1" value="7.5" class="kino-slider" />
+                    <button id="btn-imdb-plus" class="fine-tune-btn" type="button">+ 0,1</button>
+                    <div id="display-imdb-guess" class="slider-value-badge">7,5</div>
+                  </div>
+                </div>
+
+                <!-- Regler 2: Erscheinungsjahr (1 Jahr Schritte) -->
+                <div class="slider-control-card">
+                  <div class="slider-top-row">
+                    <span class="slider-title">📅 Erscheinungsjahr</span>
+                  </div>
+                  <div class="slider-interactive-row">
+                    <button id="btn-year-minus" class="fine-tune-btn" type="button">- 1</button>
+                    <input id="slider-year" type="range" min="1925" max="2026" step="1" value="2000" class="kino-slider" />
+                    <button id="btn-year-plus" class="fine-tune-btn" type="button">+ 1</button>
+                    <div id="display-year-guess" class="slider-value-badge">2000</div>
+                  </div>
+                </div>
+
+                <!-- Bestätigen oder Auflösen -->
+                <div class="bonus-actions-row">
+                  <button id="btn-confirm-bonus" class="confirm-bonus-btn" type="button">
+                    Schätzung bestätigen
+                  </button>
+                  <button id="btn-skip-bonus" class="skip-bonus-btn" type="button">
+                    Auflösen
+                  </button>
+                </div>
+              </div>
+
+              <!-- SCHRITT 2 DER AUFLÖSUNG: ERGEBNIS FÜR DIESEN FILM + WIEDERHOLEN -->
+              <div id="final-score-section" class="final-score-section hidden">
+                <div class="real-facts-row">
+                  <div class="fact-box">
+                    <span class="fact-label">IMDb-Wertung</span>
+                    <strong id="real-imdb-val" class="fact-val gold">⭐ 8,5 / 10</strong>
+                    <span id="guess-imdb-diff" class="fact-sub">Dein Tipp: 8,3</span>
+                  </div>
+                  <div class="fact-box">
+                    <span class="fact-label">Erscheinungsjahr</span>
+                    <strong id="real-year-val" class="fact-val">📅 1994</strong>
+                    <span id="guess-year-diff" class="fact-sub">Dein Tipp: 1995</span>
+                  </div>
+                </div>
+
+                <div class="score-breakdown-box">
+                  <div class="score-line">
+                    <span>🎬 Filmtitel:</span>
+                    <strong id="score-main-val">+1.000 Pkt.</strong>
+                  </div>
+                  <div class="score-line">
+                    <span>⭐ IMDb-Bonus:</span>
+                    <strong id="score-imdb-val">+300 Pkt.</strong>
+                  </div>
+                  <div class="score-line">
+                    <span>📅 Jahres-Bonus:</span>
+                    <strong id="score-year-val">+400 Pkt.</strong>
+                  </div>
+                  <div class="score-line total-line">
+                    <span>Erreichte Punkte (Film):</span>
+                    <strong id="score-round-total">1.700 / 2.000 Pkt.</strong>
+                  </div>
+                  <div id="prev-attempt-summary" class="prev-attempt-summary hidden"></div>
+                </div>
+
+                <div class="next-round-actions">
+                  <button id="btn-play-next-archive" class="next-archive-btn primary full-row-btn" type="button">
+                    Nächster Film ▶
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </section>
+
+  <!-- =====================================================================
+       5. 9:16 VOLLBILD-SIEGER-POSTER MIT KONFETTI & GRATULATION
+       (Bleibt stehen bis zum Antippen; Hinweis blendet erst nach 3 Sek. ein)
+       ===================================================================== -->
+  <div id="victory-poster-overlay" class="victory-poster-overlay hidden" role="button" tabindex="0" aria-label="Tippen um zur Bonus-Schätzung fortzufahren">
+    <div id="victory-poster-backdrop" class="victory-poster-backdrop" aria-hidden="true"></div>
+    <div class="victory-poster-stage">
+      <div class="victory-congrats-header">
+        <span class="victory-congrats-badge">🎉 GLÜCKWUNSCH!</span>
+        <p id="victory-congrats-sub" class="victory-congrats-sub">Film richtig erraten</p>
+        <div id="victory-points-pill" class="victory-points-pill">+1.000 Punkte erreicht</div>
+      </div>
+
+      <div class="victory-poster-frame">
+        <img id="victory-poster-img" src="" alt="Filmposter Vollbild" class="victory-poster-img" draggable="false" />
+      </div>
+
+      <h2 id="victory-movie-title" class="victory-movie-title">Filmtitel</h2>
+
+      <div id="victory-tap-hint" class="victory-tap-hint" aria-live="polite">
+        Tippen für Jahr- &amp; IMDb-Schätzung
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. HOCHFORMAT-SPERRE FÜR HANDY-BROWSER (falls OS-Lock im Tab ignoriert wird)
+       ===================================================================== -->
+  <div id="landscape-lock-overlay" class="landscape-lock-overlay" aria-hidden="true">
+    <div class="landscape-lock-card">
+      <div class="landscape-lock-icon">📱</div>
+      <h2>Bitte im Hochformat halten</h2>
+      <p>Framed.wtf ist fest für das 9:16 Smartphone-Format optimiert.</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       7. VOLLBILD-ZOOM LIGHTBOX (wie Google Fotos + X oben links + Zurück-Taste)
+       ===================================================================== -->
+  <div id="lightbox-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="Vollbild-Ansicht zum Zoomen">
+    <!-- Oben links: Klarer X-Knopf zum Schließen -->
+    <button id="btn-close-lightbox" class="lightbox-close-btn" type="button" aria-label="Vollbild schließen">
+      ✕
+    </button>
+
+    <div class="lightbox-top-info">
+      <span id="lightbox-frame-label">Archiv #1710 • Bild 1 / 6</span>
+    </div>
+
+    <!-- Zoom-Bühne (Pinch-to-Zoom, Doppeltipp, Mausrad & Verschieben) -->
+    <div id="lightbox-viewport" class="lightbox-viewport">
+      <img id="lightbox-img" src="" alt="Vollbild Filmszene" class="lightbox-img" draggable="false" />
+    </div>
+
+    <!-- Untere Zoom-Hilfe & Buttons -->
+    <div class="lightbox-Controls">
+      <button id="btn-zoom-out" class="zoom-ctrl-btn" type="button" aria-label="Herauszoomen">−</button>
+      <button id="btn-zoom-reset" class="zoom-ctrl-btn zoom-pct-btn" type="button">100%</button>
+      <button id="btn-zoom-in" class="zoom-ctrl-btn" type="button" aria-label="Hineinzoomen">+</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. ARCHIV-AUSWAHL MODAL (Direkt zu einer Archiv-Nummer springen)
+       ===================================================================== -->
+  <div id="archive-picker-modal" class="picker-modal hidden" role="dialog" aria-modal="true" aria-label="Archiv auswählen">
+    <div class="picker-card">
+      <div class="picker-header">
+        <h3>Archiv-Ausgabe wählen</h3>
+        <button id="btn-close-picker" class="picker-close-btn" type="button">✕</button>
+      </div>
+      <div class="picker-jump-row">
+        <input id="input-jump-archive" type="number" min="1" max="1710" placeholder="Nr. (1 - 1710)" class="picker-num-input" />
+        <button id="btn-jump-go" class="picker-go-btn" type="button">Springen</button>
+        <button id="btn-jump-latest" class="picker-latest-btn" type="button">Neuestes (#1710)</button>
+      </div>
+      <div id="archive-grid-list" class="archive-grid-list"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. SICHERHEITSABFRAGE: ALLES ZURÜCKSETZEN
+       ===================================================================== -->
+  <div id="reset-confirm-modal" class="picker-modal hidden" role="dialog" aria-modal="true" aria-label="Fortschritt zurücksetzen">
+    <div class="reset-confirm-card">
+      <h3>Alles zurücksetzen?</h3>
+      <p>Alle bereits gespielten und aufgelösten Filme werden wieder freigegeben.</p>
+      <div class="reset-confirm-actions">
+        <button id="btn-cancel-reset" class="reset-modal-btn cancel" type="button">Abbrechen</button>
+        <button id="btn-confirm-reset" class="reset-modal-btn danger" type="button">Zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kurze Info-Toast-Meldung -->
+  <div id="toast-msg" class="toast-msg hidden" role="status" aria-live="polite"></div>
+
+  <!-- Skripte -->
+  <script src="js/german-titles.js?v=9"></script>
+  <script src="js/framed-data.js?v=9"></script>
+  <script src="js/app.js?v=9"></script>
+</body>
+</html>

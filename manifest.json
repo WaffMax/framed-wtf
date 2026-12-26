@@ -1,0 +1,30 @@
+{
+  "name": "Framed.wtf – Kino+ Edition",
+  "short_name": "Framed.wtf",
+  "description": "Framed.wtf im 9:16 Smartphone-Format mit Deutsch/Englisch-Suche, Vollbild-Zoom & IMDb-Bonus-Runde.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "icons": [
+    {
+      "src": "assets/rbtv-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/rbtv-apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/Rocketbeans-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
